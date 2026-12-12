@@ -7,7 +7,7 @@ A 100% single-color, zero-support, FDM-verified 3D printable merch & modular LEG
 ## Core Production Workflow (Single-Color Batch Plates)
 We **never** print multi-part combos together at once:
 1. **Batch-print by part & color:** Load 1 PLA spool and fill the bed with one part (e.g. **20× Red Chimneys** on Plate 1, **20× White Capybaras** on Plate 2, **25× Orange Mandarins** on Plate 3). Zero AMS, zero filament swaps, zero supports.
-2. **Optional 3-second detail:** Character bodies feature simple `+1.2 mm` proud flat-top eyes & mouths (45° self-supporting underside) for smudge-free black acrylic paint pen dotting.
+2. **Optional wipe-clean detail:** Character bodies feature clean **recessed** eye bowls & smile grooves (45° self-supporting upper walls) — fill with a black acrylic paint pen/paint and wipe the flat cheek once, or sell raw single-color!
 3. **Assemble at the stand:** Snap parts together via the universal IEC LEGO fit (`Ø 13.6 mm` base peg / `Ø 13.2 mm` hat peg, `+0.35 mm` radial clearance) with 1 drop of superglue, then slide directly onto a single **25 mm split keyring** (`0.30 KM`, no tiny jump ring needed!).
 
 ## What's Inside (32 Print-Ready STLs)

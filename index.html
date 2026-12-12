@@ -444,9 +444,9 @@
         <p>Load Red PLA → tile <strong>20× Chimneys</strong> on one bed. Load White PLA → tile <strong>20× Merlins / Ghosts</strong>. Load Yellow PLA → tile <strong>25× Hard Hats</strong>. Zero swaps, zero purge waste!</p>
       </div>
       <div class="wf-card">
-        <span class="wf-num">STEP 2 • 3-SEC MARKER TOUCH</span>
-        <h4>Optional Black Acrylic Paint Pen</h4>
-        <p>Only character bodies have raised flat-top eyes &amp; mouths (+1.2 mm proud, 45° support-free). Tap with a black acrylic pen in 3 seconds — zero cheek smudging, or leave raw single-color!</p>
+        <span class="wf-num">STEP 2 • WIPE-CLEAN DETAIL</span>
+        <h4>Recessed Eyes &amp; Mouths (Optional Paint)</h4>
+        <p>Character bodies feature clean <strong>recessed</strong> eye bowls &amp; smile grooves (45° support-free). Fill with a black acrylic pen/paint and wipe the smooth cheek once — or sell raw unpainted!</p>
       </div>
       <div class="wf-card">
         <span class="wf-num">STEP 3 • BOOTH ASSEMBLY</span>
@@ -493,8 +493,8 @@
           <div style="font-size:15.5px; font-weight:800; color:#fff;" id="b-title"></div>
           <div class="builder-files" id="b-path"></div>
           <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="btn-mini dl" id="b-dl" download style="flex:0 0 auto; padding:6px 12px;">Download .STL</a>
-            <button class="btn-mini" style="flex:0 0 auto; padding:6px 12px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="copyBatchPath(this)">Copy STL Path</button>
+            <button class="btn-mini accent" id="b-dl" style="flex:0 0 auto; padding:7px 14px; font-weight:800;" onclick="downloadBatchStl(this)">⬇ Download .STL for Batch Plate</button>
+            <button class="btn-mini" style="flex:0 0 auto; padding:7px 12px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="copyBatchPath(this)">Copy STL Path</button>
           </div>
         </div>
         <div class="builder-stats">
@@ -518,9 +518,11 @@
         <div>
           <div style="font-size:15px; font-weight:800; color:#fff;" id="combo-title"></div>
           <div class="builder-files" id="combo-files"></div>
-          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn-mini accent" style="flex:0 0 auto; padding:6px 12px;" onclick="copyComboPaths(this)">Copy Selected STL Paths</button>
-            <button class="btn-mini" style="flex:0 0 auto; padding:6px 12px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="setNoBase()">No Base (2-Part)</button>
+          <div style="margin-top:8px; display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+            <button class="btn-mini accent" id="combo-dl-all" style="flex:0 0 auto; padding:7px 14px; font-weight:800;" onclick="downloadComboStls(this)">⬇ Download Selected STLs</button>
+            <span id="combo-dl-pills" style="display:inline-flex; gap:5px; flex-wrap:wrap;"></span>
+            <button class="btn-mini" style="flex:0 0 auto; padding:6px 11px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="copyComboPaths(this)">Copy Paths</button>
+            <button class="btn-mini" style="flex:0 0 auto; padding:6px 11px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="setNoBase()">No Base (2-Part)</button>
           </div>
         </div>
         <div class="builder-stats">
@@ -553,7 +555,7 @@
 
     <div class="sub-head" id="lego-bodies">
       <h3>02 • Character Bodies (6 STLs — 1 KM each • Articulated Octopus 2 KM)</h3>
-      <span>Universal Ø 13.2 mm top peg • Simple raised flat eyes &amp; mouth for 3-sec black acrylic pen</span>
+      <span>Universal Ø 13.2 mm top peg • Recessed wipe-clean eyes &amp; mouths (looks great raw or painted!)</span>
     </div>
     <div class="part-cards-grid" id="grid-bodies"></div>
 
@@ -651,7 +653,7 @@
         <div class="modal-path" id="m-path"></div>
       </div>
       <div class="modal-btns">
-        <a class="m-btn m-btn-primary" id="m-dl-link" href="#" download>Download .STL</a>
+        <button class="m-btn m-btn-primary" id="m-dl-btn" onclick="downloadModalStl(this)">⬇ Download .STL</button>
         <button class="m-btn m-btn-ghost" id="m-copy-btn" onclick="copyModalPath()">Copy Path</button>
         <button class="m-btn m-btn-teal" onclick="planBatchFromModal()">Batch Plan</button>
         <button class="m-btn m-btn-gold" id="m-select-btn" style="display:none;" onclick="selectFromModal()">+ Pick for Combo</button>
@@ -690,24 +692,24 @@ const ALL_PARTS = [
     desc:"Flared ramen/onsen ceramic bowl with sculpted chopsticks along the rear rim. #1 viral match with Chibi Capybara!" },
 
   // === 02 MODULAR CHARACTER BODIES (6) ===
-  { id:"C01", group:"body", allowsBase:true, name:"Pop-Out Merlin Body", color:"White PLA", swatch:"#f2f4f8", g:9, mins:16, perPlate:20, paint:"Black pen: eyes + smile", price:1, priceLabel:"1 KM",
+  { id:"C01", group:"body", allowsBase:true, name:"Pop-Out Merlin Body", color:"White PLA", swatch:"#f2f4f8", g:9, mins:16, perPlate:20, paint:"Recessed eyes+smile (wipe-clean)", price:1, priceLabel:"1 KM",
     img:"assets/parts/C01.png", path:"stl/lego/02_bodies/C01_merlin_body_1color.stl",
-    desc:"Official IEC mascot Merlin with 45° conical bottom socket, universal Ø 13.2 mm hat peg, and +1.2 mm flat-top marker-ready eyes & smile." },
-  { id:"C02", group:"body", allowsBase:false, name:"Flexi 8-Arm Octopus Body", color:"Teal / White PLA", swatch:"#1698b0", g:9, mins:20, perPlate:12, paint:"Black pen: eyes + smile", price:2, priceLabel:"2 KM",
+    desc:"Official IEC mascot Merlin with 45° conical bottom socket, universal Ø 13.2 mm hat peg, and clean recessed eyes & smile (fill & wipe clean, or leave raw!)." },
+  { id:"C02", group:"body", allowsBase:false, name:"Flexi 8-Arm Octopus Body", color:"Teal / White PLA", swatch:"#1698b0", g:9, mins:20, perPlate:12, paint:"Recessed eyes+smile (wipe-clean)", price:2, priceLabel:"2 KM",
     img:"assets/parts/C02.png", path:"stl/lego/02_bodies/C02_flexi_octopus_body_1color.stl",
-    desc:"True print-in-place 8 articulated tentacles (45° teardrop hinges, wiggles right off the bed). Needs no base — snaps directly into all 9 hats!" },
-  { id:"C03", group:"body", allowsBase:true, name:"Chibi Mini Engineer Robot", color:"Silver / White PLA", swatch:"#bcc6d4", g:8, mins:15, perPlate:25, paint:"Black pen: eyes + smile", price:1, priceLabel:"1 KM",
+    desc:"True print-in-place 8 articulated tentacles (45° teardrop hinges, wiggles right off the bed) + clean recessed face. Snaps directly into all 9 hats!" },
+  { id:"C03", group:"body", allowsBase:true, name:"Chibi Mini Engineer Robot", color:"Silver / White PLA", swatch:"#bcc6d4", g:8, mins:15, perPlate:25, paint:"Recessed eyes+smile (wipe-clean)", price:1, priceLabel:"1 KM",
     img:"assets/parts/C03.png", path:"stl/lego/02_bodies/C03_mini_robot_body_1color.stl",
-    desc:"Chunky engineering robot with 45° ear-bolts and flat-top eyes/smile standing proud in front of the visor frame for smudge-free acrylic pen dotting." },
-  { id:"C04", group:"body", allowsBase:true, name:"Chibi Capybara Body", color:"Tan / Brown / White PLA", swatch:"#b07d56", g:9, mins:16, perPlate:25, paint:"Black pen: eyes + nose", price:1, priceLabel:"1 KM",
+    desc:"Chunky engineering robot with 45° ear-bolts and clean recessed eyes/smile inside its visor frame for effortless fill-and-wipe painting." },
+  { id:"C04", group:"body", allowsBase:true, name:"Chibi Capybara Body", color:"Tan / Brown / White PLA", swatch:"#b07d56", g:9, mins:16, perPlate:25, paint:"Recessed eyes+nose (wipe-clean)", price:1, priceLabel:"1 KM",
     img:"assets/parts/C04.png", path:"stl/lego/02_bodies/C04_capybara_body_1color.stl",
-    desc:"2026's #1 campus viral animal! Chill horizontal eyes, simple oval nose & gentle smile — 3 seconds with a black acrylic paint pen." },
-  { id:"C05", group:"body", allowsBase:true, name:"Plump Happy Frog Body", color:"Green PLA", swatch:"#65b95b", g:9, mins:16, perPlate:25, paint:"Black pen: eyes + smile", price:1, priceLabel:"1 KM",
+    desc:"2026's #1 campus viral animal! Carved chill horizontal eyes, oval nose & gentle smile — looks awesome even unpainted, or wipe-clean in 3 seconds." },
+  { id:"C05", group:"body", allowsBase:true, name:"Plump Happy Frog Body", color:"Green PLA", swatch:"#65b95b", g:9, mins:16, perPlate:25, paint:"Recessed eyes+smile (wipe-clean)", price:1, priceLabel:"1 KM",
     img:"assets/parts/C05.png", path:"stl/lego/02_bodies/C05_cute_frog_body_1color.stl",
-    desc:"Bulging eye mounds, cute front feet, and wide cheerful smile. Instant bestseller when paired with Plant Pot (B06) + Mushroom Cap (H08)." },
-  { id:"C06", group:"body", allowsBase:true, name:"Cozy Friendly Ghost Body", color:"White PLA", swatch:"#f2f4f8", g:8, mins:14, perPlate:25, paint:"Black pen: eyes + 'o'", price:1, priceLabel:"1 KM",
+    desc:"Bulging eye mounds with carved eye bowls, cute front feet, and wide cheerful recessed smile. Instant bestseller with Plant Pot (B06) + Mushroom (H08)." },
+  { id:"C06", group:"body", allowsBase:true, name:"Cozy Friendly Ghost Body", color:"White PLA", swatch:"#f2f4f8", g:8, mins:14, perPlate:25, paint:"Recessed eyes+'o' (wipe-clean)", price:1, priceLabel:"1 KM",
     img:"assets/parts/C06.png", path:"stl/lego/02_bodies/C06_cute_ghost_body_1color.stl",
-    desc:"Scalloped-hem friendly ghost with 50° stubby arms and simple raised oval eyes + cute 'o' mouth. Works on all 7 bases and 9 hats." },
+    desc:"Scalloped-hem friendly ghost with 50° stubby arms and carved oval eye bowls + cute 'o' mouth. Works on all 7 bases and 9 hats." },
 
   // === 03 MODULAR SWAPPABLE HATS (9) ===
   { id:"H01", group:"hat", name:"Engineering Hard Hat", color:"Yellow PLA", swatch:"#facc15", g:6, mins:11, perPlate:25, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
@@ -785,6 +787,55 @@ function copyText(text, btn) {
   }).catch(() => prompt("Copy path:", text));
 }
 
+async function forceDownloadStl(relPath, btn) {
+  const filename = relPath.split("/").pop();
+  const oldTxt = btn ? btn.textContent : null;
+  if (btn) btn.textContent = "Downloading...";
+  try {
+    const res = await fetch(relPath);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+    if (btn) { btn.textContent = "Downloaded ✓"; setTimeout(() => { btn.textContent = oldTxt; }, 1400); }
+  } catch (_) {
+    const a = document.createElement("a");
+    a.href = relPath;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    if (btn) { btn.textContent = oldTxt; }
+  }
+}
+
+function downloadBatchStl(btn) {
+  const id = document.getElementById("batch-part-select").value;
+  if (PART_MAP[id]) forceDownloadStl(PART_MAP[id].path, btn);
+}
+
+async function downloadComboStls(btn) {
+  const chosen = [sel.base ? PART_MAP[sel.base] : null, PART_MAP[sel.body], PART_MAP[sel.hat]].filter(Boolean);
+  const old = btn.textContent;
+  btn.textContent = `Downloading ${chosen.length} STLs...`;
+  for (let i = 0; i < chosen.length; i++) {
+    await forceDownloadStl(chosen[i].path, null);
+    await new Promise(r => setTimeout(r, 320));
+  }
+  btn.textContent = `Downloaded ${chosen.length} STLs ✓`;
+  setTimeout(() => { btn.textContent = old; }, 1800);
+}
+
+function downloadModalStl(btn) {
+  if (activeModalPart) forceDownloadStl(activeModalPart.path, btn);
+}
+
 function setPlaPrice(kmPerKg) {
   plaPerKg = kmPerKg;
   [26, 31, 35].forEach(v => {
@@ -840,7 +891,6 @@ function updateBatchCalc() {
   document.getElementById("b-img").src = p.img;
   document.getElementById("b-title").textContent = `${qty}× ${p.name} (${p.color} — Single-Color Batch)`;
   document.getElementById("b-path").textContent = p.path;
-  document.getElementById("b-dl").href = p.path;
   document.getElementById("b-plates").textContent = `${plates} ${plates === 1 ? 'plate' : 'plates'}`;
   document.getElementById("b-perplate").textContent = `fits ${p.perPlate}× / plate`;
   document.getElementById("b-grams").textContent = `${totalG} g`;
@@ -857,7 +907,7 @@ function copyBatchPath(btn) {
 
 function makeCard(p) {
   const isLego = (p.group !== "standalone");
-  const pillClass = p.paint.includes("swap") ? "p-swap" : (p.paint.includes("pen") ? "p-ink" : "p-one");
+  const pillClass = p.paint.includes("swap") ? "p-swap" : (p.paint.includes("Recessed") || p.paint.includes("pen") ? "p-ink" : "p-one");
   const card = document.createElement("article");
   card.className = "stl-card";
   card.id = "card-" + p.id;
@@ -879,8 +929,8 @@ function makeCard(p) {
       </div>
       <div class="path-box" title="${p.path}">${p.path}</div>
       <div class="card-actions" onclick="event.stopPropagation()">
-        <a class="btn-mini dl" href="${p.path}" download>Download</a>
-        <button class="btn-mini" onclick="copyText('${p.path}', this)">Copy Path</button>
+        <button class="btn-mini dl" onclick="forceDownloadStl('${p.path}', this)">⬇ Download STL</button>
+        <button class="btn-mini" onclick="copyText('${p.path}', this)">Copy</button>
         ${isLego ? `<button class="btn-mini accent" onclick="selectLegoPart('${p.id}')">+ Pick</button>` : `<button class="btn-mini accent" onclick="openModal('${p.id}')">Preview</button>`}
       </div>
     </div>
@@ -949,6 +999,10 @@ function updateBuilder() {
 
   document.getElementById("combo-title").textContent = chosen.map(p => `${p.name} (${p.priceLabel})`).join("  +  ");
   document.getElementById("combo-files").innerHTML = chosen.map(p => `• ${p.path}`).join("<br>");
+  document.getElementById("combo-dl-all").textContent = `⬇ Download Selected STLs (${chosen.length} Files)`;
+  document.getElementById("combo-dl-pills").innerHTML = chosen.map(p =>
+    `<button class="btn-mini dl" style="flex:0 0 auto; padding:6px 10px;" onclick="forceDownloadStl('${p.path}', this)">⬇ ${p.id}.stl</button>`
+  ).join("");
   document.getElementById("combo-g").textContent = totalG + " g";
   document.getElementById("combo-cost").textContent = costNum.toFixed(2) + " KM";
   document.getElementById("combo-price").textContent = priceNum.toFixed(2) + " KM";
@@ -998,7 +1052,6 @@ function openModal(id) {
   document.getElementById("m-batch").textContent = `Up to ${p.perPlate}× per plate`;
   document.getElementById("m-paint").textContent = `${p.paint} • ${p.priceLabel}`;
   document.getElementById("m-path").textContent = p.path;
-  document.getElementById("m-dl-link").href = p.path;
   document.getElementById("m-select-btn").style.display = (p.group === "standalone") ? "none" : "inline-block";
   document.getElementById("previewModal").classList.add("open");
 }
