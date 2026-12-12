@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IUS Engineering Club — 2026 3D Print &amp; Modular Stand Catalog</title>
+<style>
+  :root {
+    --navy: #0b1628;
+    --navy-mid: #132442;
+    --navy-soft: #1d355e;
+    --gold: #e8b43c;
+    --teal: #1698b0;
+    --green: #17824a;
+    --bg: #f4f6fa;
+    --surface: #ffffff;
+    --ink: #0f172a;
+    --muted: #526075;
+    --line: #e2e8f0;
+    --radius: 15px;
+    --shadow: 0 10px 28px -12px rgba(11, 22, 40, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 22, 40, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    color: #fff;
+  }
+  .topbar-inner {
+    max-width: 1280px; margin: 0 auto; padding: 11px 22px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; font-size: 14.5px; }
+  .brand-badge {
+    width: 33px; height: 33px; border-radius: 9px;
+    background: linear-gradient(135deg, var(--gold), #f5d073);
+    color: var(--navy); display: grid; place-items: center; font-weight: 900; font-size: 13px;
+  }
+  .nav-links { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .nav-links a {
+    color: #cbd5e1; text-decoration: none; font-size: 12.5px; font-weight: 600;
+    padding: 6px 11px; border-radius: 999px; transition: all 0.15s ease;
+  }
+  .nav-links a:hover { color: #fff; background: rgba(255,255,255,0.1); }
+  .btn-print {
+    background: var(--gold); color: var(--navy); border: none; border-radius: 999px;
+    padding: 7px 15px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .btn-print:hover { filter: brightness(1.06); }
+
+  /* Hero */
+  .hero {
+    background: radial-gradient(1100px 520px at 80% 0%, #1d3969 0%, var(--navy) 62%);
+    color: #fff; padding: 44px 22px 52px; border-bottom: 4px solid var(--gold);
+  }
+  .hero-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1.25fr; gap: 32px; align-items: center;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(232,180,60,0.15); border: 1px solid rgba(232,180,60,0.35);
+    color: #fcd877; padding: 4px 12px; border-radius: 999px;
+    font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 14px;
+  }
+  .hero h1 { font-size: clamp(28px, 3.6vw, 42px); line-height: 1.12; font-weight: 800; margin-bottom: 12px; }
+  .hero h1 span { color: var(--gold); }
+  .hero p { color: #cbd5e1; font-size: 15px; max-width: 530px; margin-bottom: 20px; }
+  .kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+  .kpi {
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 11px; padding: 10px 8px; text-align: center;
+  }
+  .kpi strong { display: block; font-size: 18px; font-weight: 800; color: #fff; font-variant-numeric: tabular-nums; }
+  .kpi span { font-size: 11px; color: #94a3b8; font-weight: 600; }
+  .hero-visual {
+    background: #0a1220; border-radius: 18px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.14); box-shadow: 0 24px 54px -18px rgba(0,0,0,0.6);
+  }
+  .hero-visual img { width: 100%; display: block; }
+  .hero-caption {
+    padding: 9px 14px; font-size: 11.5px; color: #cbd5e1;
+    display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: rgba(255,255,255,0.03); border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  /* Layout */
+  .container { max-width: 1280px; margin: 0 auto; padding: 36px 22px 72px; }
+  section { margin-bottom: 52px; }
+  .sec-head {
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 14px;
+    margin-bottom: 18px; flex-wrap: wrap; border-bottom: 2px solid var(--line); padding-bottom: 12px;
+  }
+  .sec-tag { font-size: 11px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 3px; }
+  .sec-head h2 { font-size: 23px; font-weight: 800; color: var(--navy); letter-spacing: -0.02em; }
+  .sec-sub { color: var(--muted); font-size: 13.5px; max-width: 600px; }
+
+  .sub-head {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+    margin: 26px 0 14px; padding: 10px 14px;
+    background: var(--surface); border: 1px solid var(--line); border-left: 4px solid var(--navy);
+    border-radius: 10px;
+  }
+  .sub-head h3 { font-size: 15.5px; font-weight: 800; color: var(--navy); }
+  .sub-head span { font-size: 12px; color: var(--muted); font-weight: 600; }
+
+  /* 3-Step Batch Workflow Strip */
+  .workflow-strip {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 20px;
+  }
+  .wf-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+    padding: 16px 18px; box-shadow: var(--shadow);
+  }
+  .wf-num {
+    display: inline-block; background: var(--navy); color: var(--gold);
+    font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 999px;
+    letter-spacing: 0.06em; margin-bottom: 8px;
+  }
+  .wf-card h4 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 5px; }
+  .wf-card p { font-size: 12.8px; color: var(--muted); }
+
+  /* Batch Plate Planner */
+  .batch-box {
+    background: linear-gradient(135deg, #0d1c34, #142848);
+    color: #fff; border-radius: 18px; padding: 22px;
+    border: 1px solid rgba(22, 152, 176, 0.45);
+    box-shadow: 0 18px 40px -14px rgba(11,22,40,0.35);
+    margin-bottom: 20px;
+  }
+  .batch-head {
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;
+  }
+  .batch-head h3 { font-size: 18px; font-weight: 800; color: #7dd3fc; }
+  .batch-controls {
+    display: grid; grid-template-columns: 1.5fr 1fr auto; gap: 14px; align-items: end; margin-bottom: 16px;
+  }
+  .ctrl-label {
+    display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
+    color: #94a3b8; font-weight: 700; margin-bottom: 6px;
+  }
+  select.ctrl-input, input.ctrl-input {
+    width: 100%; background: rgba(255,255,255,0.09); border: 1px solid rgba(255,255,255,0.2);
+    color: #fff; border-radius: 10px; padding: 9px 12px; font-size: 13.5px; font-weight: 600;
+  }
+  select.ctrl-input option { background: #0b1628; color: #fff; }
+  .qty-presets { display: flex; gap: 6px; }
+  .q-btn {
+    background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
+    color: #fff; border-radius: 9px; padding: 9px 12px; font-size: 12.5px; font-weight: 800; cursor: pointer;
+  }
+  .q-btn:hover, .q-btn.active { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+  .batch-result {
+    display: grid; grid-template-columns: auto 1.3fr auto; gap: 16px; align-items: center;
+    background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .batch-thumb {
+    width: 78px; height: 78px; border-radius: 12px; object-fit: cover;
+    border: 1.5px solid rgba(125,211,252,0.5); background: #0c1424; display: block;
+  }
+
+  /* Live Visual LEGO Builder */
+  .builder-box {
+    background: var(--navy); color: #fff; border-radius: 18px; padding: 22px;
+    border: 1px solid rgba(232,180,60,0.35);
+    box-shadow: 0 18px 40px -14px rgba(11,22,40,0.35);
+  }
+  .builder-top {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
+  }
+  .builder-top h3 { font-size: 18px; font-weight: 800; color: var(--gold); }
+  .builder-stage {
+    display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 14px 16px;
+  }
+  .combo-thumbs { display: flex; align-items: center; gap: 8px; }
+  .combo-slot { width: 70px; text-align: center; }
+  .combo-slot img {
+    width: 70px; height: 70px; border-radius: 10px; object-fit: cover;
+    border: 1.5px solid rgba(232,180,60,0.5); background: #0c1424; display: block;
+  }
+  .combo-slot small { display: block; font-size: 10px; color: #cbd5e1; margin-top: 4px; font-weight: 700; }
+  .plus-sign { color: var(--gold); font-weight: 900; font-size: 16px; }
+  .builder-files {
+    font-family: Consolas, monospace; font-size: 11px; color: #7dd3fc;
+    margin-top: 6px; line-height: 1.6; word-break: break-all;
+  }
+  .builder-stats { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+  .stat-pill {
+    background: rgba(11,22,40,0.8); border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 10px; padding: 8px 11px; text-align: center; min-width: 86px;
+  }
+  .stat-pill b { display: block; font-size: 14.5px; color: var(--gold); font-variant-numeric: tabular-nums; }
+  .stat-pill small { font-size: 10.5px; color: #cbd5e1; }
+
+  /* Individual Printable Part Cards */
+  .part-cards-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(238px, 1fr)); gap: 16px;
+  }
+  .stl-card {
+    background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow);
+    display: flex; flex-direction: column; cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+  }
+  .stl-card:hover {
+    transform: translateY(-3px); box-shadow: 0 18px 34px -14px rgba(11,22,40,0.22); border-color: var(--teal);
+  }
+  .stl-card.selected-lego {
+    border-color: var(--gold); box-shadow: 0 0 0 2px rgba(232,180,60,0.45), var(--shadow);
+  }
+  .stl-thumb { position: relative; aspect-ratio: 1 / 1; background: #0c1424; overflow: hidden; }
+  .stl-thumb.wide { aspect-ratio: 16 / 11; }
+  .stl-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s ease; }
+  .stl-card:hover .stl-thumb img { transform: scale(1.04); }
+  .code-badge {
+    position: absolute; top: 9px; left: 9px;
+    background: rgba(11,22,40,0.88); color: #fff;
+    padding: 3px 8px; border-radius: 7px; font-family: Consolas, monospace; font-size: 11px; font-weight: 800;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .price-badge {
+    position: absolute; top: 9px; right: 9px;
+    background: rgba(11,22,40,0.9); color: var(--gold);
+    padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+    border: 1px solid rgba(232,180,60,0.5);
+  }
+  .plate-badge {
+    position: absolute; bottom: 8px; left: 8px;
+    background: rgba(11,22,40,0.82); color: #7dd3fc;
+    padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700;
+  }
+  .zoom-hint {
+    position: absolute; bottom: 8px; right: 8px;
+    background: rgba(11,22,40,0.82); color: #e2e8f0;
+    padding: 2px 7px; border-radius: 6px; font-size: 10px; font-weight: 700;
+    opacity: 0; transition: opacity 0.15s ease;
+  }
+  .stl-card:hover .zoom-hint { opacity: 1; }
+
+  .stl-body { padding: 12px 13px 13px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
+  .stl-title { font-size: 14px; font-weight: 800; color: var(--navy); display: flex; align-items: center; gap: 6px; }
+  .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,0.22); flex-shrink: 0; display: inline-block;
+  }
+  .stl-meta { font-size: 11.5px; color: var(--muted); }
+  .tag-line { display: flex; flex-wrap: wrap; gap: 4px; }
+  .pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 5px; }
+  .p-one { background: #dcfce7; color: #166534; }
+  .p-swap { background: #fef3c7; color: #92400e; }
+  .p-ink { background: #e0f2fe; color: #075985; }
+  .p-zero { background: #f1f5f9; color: #334155; }
+
+  .path-box {
+    margin-top: auto; background: #f8fafc; border: 1px solid var(--line); border-radius: 8px;
+    padding: 6px 8px; font-family: Consolas, 'Cascadia Code', monospace;
+    font-size: 10.2px; color: var(--navy-soft); word-break: break-all; line-height: 1.35;
+  }
+  .card-actions { display: flex; gap: 5px; margin-top: 4px; }
+  .btn-mini {
+    flex: 1; border: 1px solid var(--line); background: #fff; color: var(--navy);
+    border-radius: 7px; padding: 5px 6px; font-size: 10.8px; font-weight: 700; cursor: pointer;
+    transition: all 0.14s ease; text-align: center; text-decoration: none;
+  }
+  .btn-mini:hover { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .btn-mini.accent { background: #fdf6e3; border-color: #ebd089; color: #7c5806; }
+  .btn-mini.accent:hover { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+  .btn-mini.dl { background: #eef6ff; border-color: #bfdbfe; color: #1d4ed8; }
+  .btn-mini.dl:hover { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+
+  /* Preview Lightbox Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(6, 12, 24, 0.78); backdrop-filter: blur(6px);
+    display: none; place-items: center; padding: 20px;
+  }
+  .modal-backdrop.open { display: grid; }
+  .modal-card {
+    background: #fff; color: var(--ink); border-radius: 20px; max-width: 780px; width: 100%;
+    overflow: hidden; box-shadow: 0 32px 70px -16px rgba(0,0,0,0.55);
+    display: grid; grid-template-columns: 1fr 1.15fr; animation: popIn 0.16s ease-out;
+  }
+  @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .modal-img-wrap { background: #0c1424; display: grid; place-items: center; padding: 14px; }
+  .modal-img-wrap img { width: 100%; height: auto; max-height: 360px; object-fit: contain; border-radius: 12px; }
+  .modal-info { padding: 22px 22px 20px; display: flex; flex-direction: column; gap: 10px; position: relative; }
+  .modal-close {
+    position: absolute; top: 14px; right: 14px;
+    width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+    background: #f8fafc; color: var(--navy); font-weight: 900; font-size: 16px; cursor: pointer;
+  }
+  .modal-close:hover { background: var(--navy); color: #fff; }
+  .modal-code {
+    display: inline-block; font-family: Consolas, monospace; font-size: 11.5px; font-weight: 800;
+    background: var(--navy); color: var(--gold); padding: 3px 9px; border-radius: 6px; width: fit-content;
+  }
+  .modal-info h3 { font-size: 20px; font-weight: 800; color: var(--navy); padding-right: 32px; }
+  .modal-desc { font-size: 13px; color: var(--muted); }
+  .spec-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .spec-item { background: #f8fafc; border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px; }
+  .spec-item small { display: block; font-size: 10px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+  .spec-item b { font-size: 12.8px; color: var(--navy); }
+  .modal-path {
+    background: #0f172a; color: #7dd3fc; border-radius: 10px; padding: 9px 11px;
+    font-family: Consolas, monospace; font-size: 11px; word-break: break-all; line-height: 1.45;
+  }
+  .modal-btns { display: flex; gap: 7px; flex-wrap: wrap; margin-top: auto; }
+  .m-btn {
+    flex: 1; padding: 9px 11px; border-radius: 10px; font-size: 12px; font-weight: 800;
+    cursor: pointer; border: none; text-align: center; text-decoration: none; white-space: nowrap;
+  }
+  .m-btn-primary { background: var(--navy); color: #fff; }
+  .m-btn-primary:hover { background: var(--navy-soft); }
+  .m-btn-gold { background: var(--gold); color: var(--navy); }
+  .m-btn-teal { background: var(--teal); color: #fff; }
+  .m-btn-ghost { background: #eef2f7; color: var(--navy); }
+
+  /* Production Table */
+  .table-wrap {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); overflow-x: auto; box-shadow: var(--shadow);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--navy); color: #fff; text-align: left; padding: 12px 14px;
+    font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em;
+  }
+  td { padding: 11px 14px; border-bottom: 1px solid var(--line); }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #fafbfd; }
+  .num { font-variant-numeric: tabular-nums; font-weight: 700; }
+
+  .spool-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .spool-card {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+    padding: 13px; display: flex; align-items: center; gap: 11px; box-shadow: var(--shadow);
+  }
+  .spool-swatch {
+    width: 34px; height: 34px; border-radius: 50%; border: 3px solid #fff;
+    box-shadow: 0 0 0 1px #cbd5e1; flex-shrink: 0;
+  }
+  .spool-card h5 { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+  .spool-card p { font-size: 11.5px; color: var(--muted); }
+
+  footer {
+    text-align: center; padding: 26px 22px 40px; color: var(--muted);
+    font-size: 12px; border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 960px) {
+    .hero-inner, .workflow-strip, .batch-controls, .batch-result, .builder-stage, .modal-card, .spool-grid {
+      grid-template-columns: 1fr;
+    }
+    .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media print {
+    .topbar, .modal-backdrop, .card-actions, .zoom-hint { display: none !important; }
+    body { background: #fff; }
+    .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 24px 18px; }
+    .stl-card, .table-wrap { break-inside: avoid; box-shadow: none; }
+    .part-cards-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <div class="brand-badge">IEC</div>
+      <div>IUS Engineering Club • 2026 3D Stand Catalog</div>
+    </div>
+    <div class="nav-links">
+      <a href="#batch-planner">Batch-Plate Plan</a>
+      <a href="#lego-bases">Bases (7)</a>
+      <a href="#lego-bodies">Bodies (6)</a>
+      <a href="#lego-hats">Hats (9)</a>
+      <a href="#standalone">Standalone (10)</a>
+      <a href="#economics">BiH Costs</a>
+      <button class="btn-print" onclick="window.print()">Print / PDF</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">IUS Engineering Club • Campus Booth 2026</div>
+      <h1><span>32 Printable STLs</span> — Batch Print by Color, Assemble Later.</h1>
+      <p>
+        Zero AMS, zero supports, zero tiny text. Load one spool, print a full plate of <strong>20× Bases</strong>, then a plate of <strong>20× Bodies</strong>, then a plate of <strong>25× Hats</strong> — and snap them together at the stand with a single 25 mm keyring!
+      </p>
+      <div class="kpi-row">
+        <div class="kpi"><strong>22</strong><span>Modular LEGO Parts</span></div>
+        <div class="kpi"><strong>369+</strong><span>Custom Combos</span></div>
+        <div class="kpi"><strong>0%</strong><span>Supports / AMS</span></div>
+        <div class="kpi"><strong>1 KM</strong><span>Per Part (Octo 2 KM)</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/lego_wave2_6viral_combos.png" alt="IUS Engineering Club Raw Single-Color 3D Printed Modular Keychains">
+      <div class="hero-caption">
+        <span>100% honest unpainted single-color renders • Direct 25 mm single keyring (no jump ring)</span>
+        <span>All 22 LEGO STLs FDM-audited</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <!-- SECTION 01: SINGLE-COLOR BATCH PLATE WORKFLOW & PLANNER -->
+  <section id="batch-planner">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">Production Strategy • Never Print 3 Colors Together</div>
+        <h2>Single-Color Batch-Plate Workflow (e.g. 20× per Plate)</h2>
+      </div>
+      <div class="sec-sub">
+        We print each part separately in single-color plates (20× bases on Plate 1, 20× bodies on Plate 2, 25× hats on Plate 3) and assemble custom combinations afterwards.
+      </div>
+    </div>
+
+    <div class="workflow-strip">
+      <div class="wf-card">
+        <span class="wf-num">STEP 1 • PLATE BY PART</span>
+        <h4>Fill the Bed with 1 Part &amp; 1 Color</h4>
+        <p>Load Red PLA → tile <strong>20× Chimneys</strong> on one bed. Load White PLA → tile <strong>20× Merlins / Ghosts</strong>. Load Yellow PLA → tile <strong>25× Hard Hats</strong>. Zero swaps, zero purge waste!</p>
+      </div>
+      <div class="wf-card">
+        <span class="wf-num">STEP 2 • 3-SEC MARKER TOUCH</span>
+        <h4>Optional Black Acrylic Paint Pen</h4>
+        <p>Only character bodies have raised flat-top eyes &amp; mouths (+1.2 mm proud, 45° support-free). Tap with a black acrylic pen in 3 seconds — zero cheek smudging, or leave raw single-color!</p>
+      </div>
+      <div class="wf-card">
+        <span class="wf-num">STEP 3 • BOOTH ASSEMBLY</span>
+        <h4>Snap, Glue &amp; Single 25 mm Keyring</h4>
+        <p>Students pick 1 Base + 1 Body + 1 Hat (1 KM each; Flexi Octopus 2 KM). One drop of superglue on the universal Ø13.6 / Ø13.2 mm pegs + slide straight onto one 25 mm split ring (0.30 KM).</p>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE BATCH-PLATE CALCULATOR -->
+    <div class="batch-box">
+      <div class="batch-head">
+        <h3>Batch-Plate Print Calculator (220×220 mm Bed)</h3>
+        <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:11.5px; color:#cbd5e1;">
+          <span>BiH 1 kg PLA Price:</span>
+          <button class="btn-mini" id="pla-26" style="flex:0 0 auto; padding:4px 9px;" onclick="setPlaPrice(26)">26 KM (Azurefilm Refill)</button>
+          <button class="btn-mini accent" id="pla-31" style="flex:0 0 auto; padding:4px 9px;" onclick="setPlaPrice(31)">31 KM (eSUN Basic)</button>
+          <button class="btn-mini" id="pla-35" style="flex:0 0 auto; padding:4px 9px;" onclick="setPlaPrice(35)">35 KM (PROImport SA)</button>
+        </div>
+      </div>
+
+      <div class="batch-controls">
+        <div>
+          <label class="ctrl-label" for="batch-part-select">Select Single Part to Batch-Print</label>
+          <select class="ctrl-input" id="batch-part-select" onchange="updateBatchCalc()"></select>
+        </div>
+        <div>
+          <label class="ctrl-label" for="batch-qty">Batch Quantity (Pieces)</label>
+          <input class="ctrl-input" id="batch-qty" type="number" min="1" max="500" value="20" oninput="updateBatchCalc()">
+        </div>
+        <div>
+          <label class="ctrl-label">Quick Presets</label>
+          <div class="qty-presets">
+            <button class="q-btn" onclick="setBatchQty(10)">10×</button>
+            <button class="q-btn active" onclick="setBatchQty(20)">20×</button>
+            <button class="q-btn" onclick="setBatchQty(25)">25×</button>
+            <button class="q-btn" onclick="setBatchQty(50)">50×</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="batch-result">
+        <img class="batch-thumb" id="b-img" src="" alt="Batch Part">
+        <div>
+          <div style="font-size:15.5px; font-weight:800; color:#fff;" id="b-title"></div>
+          <div class="builder-files" id="b-path"></div>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn-mini dl" id="b-dl" download style="flex:0 0 auto; padding:6px 12px;">Download .STL</a>
+            <button class="btn-mini" style="flex:0 0 auto; padding:6px 12px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="copyBatchPath(this)">Copy STL Path</button>
+          </div>
+        </div>
+        <div class="builder-stats">
+          <div class="stat-pill"><b id="b-plates">1 plate</b><small id="b-perplate">20× / plate</small></div>
+          <div class="stat-pill"><b id="b-grams">180 g</b><small id="b-spool">18% of 1 kg</small></div>
+          <div class="stat-pill"><b id="b-time">~5.2 h</b><small>Est. Print Time</small></div>
+          <div class="stat-pill"><b id="b-cost">5.58 KM</b><small>Filament Cost</small></div>
+          <div class="stat-pill"><b id="b-rev" style="color:#4ade80">20.00 KM</b><small>Part Revenue</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LIVE VISUAL ASSEMBLED COMBO ESTIMATOR -->
+    <div class="builder-box" id="combo-builder">
+      <div class="builder-top">
+        <h3>Assembled LEGO Combo Estimator (After Batch Printing)</h3>
+        <span style="font-size:12px; color:#cbd5e1;">Click <b>"+ Pick"</b> on any LEGO card below to preview an assembled booth order</span>
+      </div>
+      <div class="builder-stage">
+        <div class="combo-thumbs" id="combo-thumbs"></div>
+        <div>
+          <div style="font-size:15px; font-weight:800; color:#fff;" id="combo-title"></div>
+          <div class="builder-files" id="combo-files"></div>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn-mini accent" style="flex:0 0 auto; padding:6px 12px;" onclick="copyComboPaths(this)">Copy Selected STL Paths</button>
+            <button class="btn-mini" style="flex:0 0 auto; padding:6px 12px; background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="setNoBase()">No Base (2-Part)</button>
+          </div>
+        </div>
+        <div class="builder-stats">
+          <div class="stat-pill"><b id="combo-g">24 g</b><small>Total PLA</small></div>
+          <div class="stat-pill"><b id="combo-cost">1.09 KM</b><small>Cost (+0.30 Ring)</small></div>
+          <div class="stat-pill"><b id="combo-price">3.00 KM</b><small>Booth Price</small></div>
+          <div class="stat-pill"><b id="combo-profit" style="color:#4ade80">+1.91 KM</b><small>Net Club Profit</small></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 02: ALL 22 INDIVIDUAL LEGO PARTS -->
+  <section id="lego-all">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">Section 02 • 22 Modular Single-Color LEGO STLs (369+ Combinations)</div>
+        <h2>Every Printable LEGO Part — Individual Preview &amp; Download</h2>
+      </div>
+      <div class="sec-sub">
+        All 22/22 parts passed real FDM audit: Z = 0.00 mm flat base, 0 non-manifold edges, 45° self-supporting conical sockets, 0 supports. Click any card for a large preview!
+      </div>
+    </div>
+
+    <div class="sub-head" id="lego-bases">
+      <h3>01 • Modular Bases (7 STLs — 1 KM each • Batch 20× per plate)</h3>
+      <span>Universal Ø 13.6 mm top peg • Fits Merlin, Robot, Capybara, Frog &amp; Ghost • 0 paint</span>
+    </div>
+    <div class="part-cards-grid" id="grid-bases"></div>
+
+    <div class="sub-head" id="lego-bodies">
+      <h3>02 • Character Bodies (6 STLs — 1 KM each • Articulated Octopus 2 KM)</h3>
+      <span>Universal Ø 13.2 mm top peg • Simple raised flat eyes &amp; mouth for 3-sec black acrylic pen</span>
+    </div>
+    <div class="part-cards-grid" id="grid-bodies"></div>
+
+    <div class="sub-head" id="lego-hats">
+      <h3>03 • Swappable Hats (9 STLs — 1 KM each • Batch 25× per plate)</h3>
+      <span>All include 5.8×6.7 mm YZ teardrop bail for direct 25 mm single keyring (no jump ring) • 0 paint</span>
+    </div>
+    <div class="part-cards-grid" id="grid-hats"></div>
+  </section>
+
+  <!-- SECTION 03: 10 INDIVIDUAL STANDALONE PRINTABLE STLS -->
+  <section id="standalone">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">Section 03 • Fast Single-Piece &amp; Separate Booth STLs</div>
+        <h2>Standalone Printable Booth Parts (10 STLs)</h2>
+      </div>
+      <div class="sec-sub">
+        Every individual printable STL has its own card, repo file path, direct download, and click-to-preview modal.
+      </div>
+    </div>
+    <div class="part-cards-grid" id="grid-standalone"></div>
+  </section>
+
+  <!-- SECTION 04: REAL BOSNIA (BiH) FILAMENT PRICES & PROFIT TABLE -->
+  <section id="economics">
+    <div class="sec-head">
+      <div>
+        <div class="sec-tag">Section 04 • Real Bosnia &amp; Herzegovina (BiH) Production Economics</div>
+        <h2>4 Core Filament Spools + 0.30 KM Keyring Profit Breakdown</h2>
+      </div>
+      <div class="sec-sub">
+        Based on verified BiH 1.75 mm PLA 1 kg prices: <strong>Azurefilm Refill 26–32 KM (OLX.ba)</strong> • <strong>eSUN PLA Basic 31 KM (default)</strong> • <strong>PROImport Sarajevo 35 KM (local pickup, 0 shipping)</strong> + <strong>0.30 KM</strong> 25 mm keyring.
+      </div>
+    </div>
+
+    <div class="spool-grid">
+      <div class="spool-card">
+        <div class="spool-swatch" style="background:#f2f4f8"></div>
+        <div><h5>1. White PLA</h5><p>Merlin, Ghost, Robot, Octopus, S02, Spotify top layer</p></div>
+      </div>
+      <div class="spool-card">
+        <div class="spool-swatch" style="background:#facc15"></div>
+        <div><h5>2. Yellow / Gold PLA</h5><p>Hard Hat, Royal Crown, IEC Gear, Mandarin/Pot, Fidget Gear</p></div>
+      </div>
+      <div class="spool-card">
+        <div class="spool-swatch" style="background:#d6282e"></div>
+        <div><h5>3. Red PLA</h5><p>Brick Chimney, Santa Hat, Mushroom Cap, Cat Beanie</p></div>
+      </div>
+      <div class="spool-card">
+        <div class="spool-swatch" style="background:#143563"></div>
+        <div><h5>4. Navy / Black PLA</h5><p>Coffee Mug, Wizard Hat, Grad Cap, Laptop Clip, Spotify base, Phone Stand</p></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Finished Booth Item</th>
+            <th>Batch Print Workflow</th>
+            <th>Finishing / Paint</th>
+            <th>PLA Weight</th>
+            <th>True Unit Cost (PLA + 0.30 Ring)</th>
+            <th>Booth Price</th>
+            <th>Net Club Profit</th>
+          </tr>
+        </thead>
+        <tbody id="cost-table-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<!-- PREVIEW LIGHTBOX MODAL -->
+<div class="modal-backdrop" id="previewModal" onclick="if(event.target===this) closeModal()">
+  <div class="modal-card">
+    <div class="modal-img-wrap">
+      <img id="m-img" src="" alt="Part Preview">
+    </div>
+    <div class="modal-info">
+      <button class="modal-close" onclick="closeModal()" title="Close (ESC)">×</button>
+      <span class="modal-code" id="m-code"></span>
+      <h3 id="m-title"></h3>
+      <p class="modal-desc" id="m-desc"></p>
+      <div class="spec-grid">
+        <div class="spec-item"><small>Recommended Filament</small><b id="m-color"></b></div>
+        <div class="spec-item"><small>Weight &amp; Time (1×)</small><b id="m-weight"></b></div>
+        <div class="spec-item"><small>Batch Fit (220×220 Bed)</small><b id="m-batch"></b></div>
+        <div class="spec-item"><small>Finishing &amp; Booth Price</small><b id="m-paint"></b></div>
+      </div>
+      <div>
+        <div style="font-size:10.5px; font-weight:800; color:var(--muted); margin-bottom:4px; text-transform:uppercase;">Repository STL Path</div>
+        <div class="modal-path" id="m-path"></div>
+      </div>
+      <div class="modal-btns">
+        <a class="m-btn m-btn-primary" id="m-dl-link" href="#" download>Download .STL</a>
+        <button class="m-btn m-btn-ghost" id="m-copy-btn" onclick="copyModalPath()">Copy Path</button>
+        <button class="m-btn m-btn-teal" onclick="planBatchFromModal()">Batch Plan</button>
+        <button class="m-btn m-btn-gold" id="m-select-btn" style="display:none;" onclick="selectFromModal()">+ Pick for Combo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <strong>IUS Engineering Club (IEC)</strong> • iuseng.club • 32 individual single-color STLs • 0.4 mm nozzle, 0.20 mm layer height, 15% infill, 0% supports • Direct 25 mm single keyring (0.30 KM).
+</footer>
+
+<script>
+const ALL_PARTS = [
+  // === 01 MODULAR BASES (7) ===
+  { id:"B01", group:"base", name:"Brick Chimney Base", color:"Red PLA", swatch:"#d6282e", g:9, mins:16, perPlate:25, paint:"0 paint • 0 supports", price:1, priceLabel:"1 KM",
+    img:"assets/parts/B01.png", path:"stl/lego/01_bases/B01_chimney_base_1color.stl",
+    desc:"45° chamfered brick-textured New Year chimney base with universal Ø 13.6 mm top peg. Print 20–25× in one Red PLA batch!" },
+  { id:"B02", group:"base", name:"Finals Coffee Mug Base", color:"Navy PLA", swatch:"#143563", g:10, mins:17, perPlate:20, paint:"0 paint • 0 supports", price:1, priceLabel:"1 KM",
+    img:"assets/parts/B02.png", path:"stl/lego/01_bases/B02_coffee_mug_base_1color.stl",
+    desc:"Support-free 45° ergonomic D-handle engineering coffee mug. Clean smooth single-color walls (zero tiny text blobs)." },
+  { id:"B03", group:"base", name:"New Year Gift Box Base", color:"Emerald Green PLA", swatch:"#17824a", g:9, mins:15, perPlate:25, paint:"0 paint • 0 supports", price:1, priceLabel:"1 KM",
+    img:"assets/parts/B03.png", path:"stl/lego/01_bases/B03_gift_box_base_1color.stl",
+    desc:"45° flared gift box lid with molded single-color vertical ribbon bands and universal Ø 13.6 mm top peg." },
+  { id:"B04", group:"base", name:"Laptop Screen Clip Base", color:"Charcoal / Black PLA", swatch:"#323c4e", g:7, mins:13, perPlate:30, paint:"0 paint • Prints flat on side", price:1, priceLabel:"1 KM",
+    img:"assets/parts/B04.png", path:"stl/lego/01_bases/B04_laptop_clip_base_1color.stl",
+    desc:"Universal 6.2 mm laptop bezel clip. Exported lying flat on its side with a 45° D-chamfered peg for 0 supports and maximum flex strength." },
+  { id:"B05", group:"base", name:"12-Tooth IEC Gear Stand", color:"Gold / Yellow PLA", swatch:"#e8b43c", g:5, mins:8, perPlate:25, paint:"0 paint • Fastest base", price:1, priceLabel:"1 KM",
+    img:"assets/parts/B05.png", path:"stl/lego/01_bases/B05_iec_gear_base_1color.stl",
+    desc:"Ultra-fast 8-minute, 5 g beveled 12-tooth engineering gear stand with universal Ø 13.6 mm top peg." },
+  { id:"B06", group:"base", name:"Mini Terracotta Plant Pot", color:"Terracotta / Orange PLA", swatch:"#c85a32", g:9, mins:15, perPlate:25, paint:"0 paint • 0 supports", price:1, priceLabel:"1 KM",
+    img:"assets/parts/B06.png", path:"stl/lego/01_bases/B06_plant_pot_base_1color.stl",
+    desc:"Classic tapered flower pot with 45° flared rim. Pairs amazingly with Cute Frog + Mushroom Cap or Capybara + Mandarin." },
+  { id:"B07", group:"base", name:"Japanese Ramen Bowl Base", color:"Cream / Red PLA", swatch:"#ece3d0", g:9, mins:16, perPlate:20, paint:"0 paint • 0 supports", price:1, priceLabel:"1 KM",
+    img:"assets/parts/B07.png", path:"stl/lego/01_bases/B07_ramen_bowl_base_1color.stl",
+    desc:"Flared ramen/onsen ceramic bowl with sculpted chopsticks along the rear rim. #1 viral match with Chibi Capybara!" },
+
+  // === 02 MODULAR CHARACTER BODIES (6) ===
+  { id:"C01", group:"body", allowsBase:true, name:"Pop-Out Merlin Body", color:"White PLA", swatch:"#f2f4f8", g:9, mins:16, perPlate:20, paint:"Black pen: eyes + smile", price:1, priceLabel:"1 KM",
+    img:"assets/parts/C01.png", path:"stl/lego/02_bodies/C01_merlin_body_1color.stl",
+    desc:"Official IEC mascot Merlin with 45° conical bottom socket, universal Ø 13.2 mm hat peg, and +1.2 mm flat-top marker-ready eyes & smile." },
+  { id:"C02", group:"body", allowsBase:false, name:"Flexi 8-Arm Octopus Body", color:"Teal / White PLA", swatch:"#1698b0", g:9, mins:20, perPlate:12, paint:"Black pen: eyes + smile", price:2, priceLabel:"2 KM",
+    img:"assets/parts/C02.png", path:"stl/lego/02_bodies/C02_flexi_octopus_body_1color.stl",
+    desc:"True print-in-place 8 articulated tentacles (45° teardrop hinges, wiggles right off the bed). Needs no base — snaps directly into all 9 hats!" },
+  { id:"C03", group:"body", allowsBase:true, name:"Chibi Mini Engineer Robot", color:"Silver / White PLA", swatch:"#bcc6d4", g:8, mins:15, perPlate:25, paint:"Black pen: eyes + smile", price:1, priceLabel:"1 KM",
+    img:"assets/parts/C03.png", path:"stl/lego/02_bodies/C03_mini_robot_body_1color.stl",
+    desc:"Chunky engineering robot with 45° ear-bolts and flat-top eyes/smile standing proud in front of the visor frame for smudge-free acrylic pen dotting." },
+  { id:"C04", group:"body", allowsBase:true, name:"Chibi Capybara Body", color:"Tan / Brown / White PLA", swatch:"#b07d56", g:9, mins:16, perPlate:25, paint:"Black pen: eyes + nose", price:1, priceLabel:"1 KM",
+    img:"assets/parts/C04.png", path:"stl/lego/02_bodies/C04_capybara_body_1color.stl",
+    desc:"2026's #1 campus viral animal! Chill horizontal eyes, simple oval nose & gentle smile — 3 seconds with a black acrylic paint pen." },
+  { id:"C05", group:"body", allowsBase:true, name:"Plump Happy Frog Body", color:"Green PLA", swatch:"#65b95b", g:9, mins:16, perPlate:25, paint:"Black pen: eyes + smile", price:1, priceLabel:"1 KM",
+    img:"assets/parts/C05.png", path:"stl/lego/02_bodies/C05_cute_frog_body_1color.stl",
+    desc:"Bulging eye mounds, cute front feet, and wide cheerful smile. Instant bestseller when paired with Plant Pot (B06) + Mushroom Cap (H08)." },
+  { id:"C06", group:"body", allowsBase:true, name:"Cozy Friendly Ghost Body", color:"White PLA", swatch:"#f2f4f8", g:8, mins:14, perPlate:25, paint:"Black pen: eyes + 'o'", price:1, priceLabel:"1 KM",
+    img:"assets/parts/C06.png", path:"stl/lego/02_bodies/C06_cute_ghost_body_1color.stl",
+    desc:"Scalloped-hem friendly ghost with 50° stubby arms and simple raised oval eyes + cute 'o' mouth. Works on all 7 bases and 9 hats." },
+
+  // === 03 MODULAR SWAPPABLE HATS (9) ===
+  { id:"H01", group:"hat", name:"Engineering Hard Hat", color:"Yellow PLA", swatch:"#facc15", g:6, mins:11, perPlate:25, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H01.png", path:"stl/lego/03_hats/H01_hard_hat_1color.stl",
+    desc:"Clean yellow safety hard hat with 45° conical socket and 5.8×6.7 mm YZ teardrop bail for a single 25 mm keyring (zero jump ring!)." },
+  { id:"H02", group:"hat", name:"New Year Santa Hat", color:"Red PLA", swatch:"#d6282e", g:6, mins:12, perPlate:25, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H02.png", path:"stl/lego/03_hats/H02_santa_hat_1color.stl",
+    desc:"Perky upward-swept support-free Santa hat. 0 non-manifold edges, batch-prints 25× cleanly on one Red PLA plate." },
+  { id:"H03", group:"hat", name:"Starry Wizard Hat", color:"Navy PLA", swatch:"#143563", g:6, mins:12, perPlate:25, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H03.png", path:"stl/lego/03_hats/H03_wizard_hat_1color.stl",
+    desc:"Classic Merlin starry wizard hat with same-color 3D sculpted stars and band. Zero supports, direct 25 mm keyring bail." },
+  { id:"H04", group:"hat", name:"Graduation Cap", color:"Black / Charcoal PLA", swatch:"#323c4e", g:6, mins:12, perPlate:20, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H04.png", path:"stl/lego/03_hats/H04_grad_cap_1color.stl",
+    desc:"45° lofted mortarboard graduation cap with top-resting tassel (zero overhanging corners). Great senior & campus gift!" },
+  { id:"H05", group:"hat", name:"Royal Engineering Crown", color:"Gold / Yellow PLA", swatch:"#e8b43c", g:6, mins:11, perPlate:25, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H05.png", path:"stl/lego/03_hats/H05_royal_crown_1color.stl",
+    desc:"6-spire royal crown with central dome enclosing the 45° conical socket. Looks like boutique designer treasure in Silk Gold PLA." },
+  { id:"H06", group:"hat", name:"Cat-Ear Knit Beanie", color:"Pink / Red / White PLA", swatch:"#ec5578", g:7, mins:13, perPlate:25, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H06.png", path:"stl/lego/03_hats/H06_cat_ear_beanie_1color.stl",
+    desc:"Ribbed knit-cuff beanie with 65° cute cat ears and centered direct 25 mm keyring bail. Campus favorite on Octopus & Ghost!" },
+  { id:"H07", group:"hat", name:"Mandarin Orange + Leaf", color:"Orange PLA", swatch:"#f2791b", g:6, mins:11, perPlate:25, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H07.png", path:"stl/lego/03_hats/H07_mandarin_orange_hat_1color.stl",
+    desc:"The iconic viral Capybara orange-on-head meme! Subtle citrus ribs + 52° self-supporting sculpted leaf + direct 25 mm keyring bail." },
+  { id:"H08", group:"hat", name:"Toadstool Mushroom Cap", color:"Red PLA", swatch:"#d6282e", g:6, mins:12, perPlate:20, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H08.png", path:"stl/lego/03_hats/H08_mushroom_cap_hat_1color.stl",
+    desc:"45° flared mushroom dome with raised single-color polka dots. Instant sell-out paired with Plump Frog (C05)!" },
+  { id:"H09", group:"hat", name:"Norse Viking Helmet", color:"Silver / Grey PLA", swatch:"#9aa6b8", g:7, mins:14, perPlate:20, paint:"0 paint • Direct 25mm ring", price:1, priceLabel:"1 KM",
+    img:"assets/parts/H09.png", path:"stl/lego/03_hats/H09_viking_helmet_hat_1color.stl",
+    desc:"Riveted brow band and proud 54° upward-swept support-free Viking horns. Huge hit on Merlin, Robot & Capybara." },
+
+  // === 04 STANDALONE PRINTABLE BOOTH STLS (10) ===
+  { id:"S02", group:"standalone", name:"Classic 1-Color Mini Merlin", color:"White PLA", swatch:"#f2f4f8", g:9, mins:19, perPlate:20, paint:"Black acrylic pen", price:2.5, priceLabel:"2–3 KM", wide:true,
+    img:"assets/stand_merch_left3.png", path:"stl/standalone/S02_merlin_1color_totem_print.stl",
+    desc:"Preserved classic one-piece Mini Merlin keychain. Batch-print 20× in White PLA, dot eyes/smile/stars with a black acrylic marker." },
+  { id:"SP1", group:"standalone", name:"Spotify Bosnia — Slim Bar", color:"Black + White (Z=2.6)", swatch:"#11141a", g:7, mins:10, perPlate:24, paint:"1 swap @ Z=2.60 mm", price:3, priceLabel:"3 KM", wide:true,
+    img:"assets/spotify_bosnia_pair.png", path:"stl/standalone/B01_spotify_slim_bar_I_Am_From_Bosnia_print.stl",
+    desc:"Real scannable 23-bar Spotify code for Dubioza kolektiv — 'I Am From Bosnia'. Ø 5.6 mm hole fits a 25 mm keyring directly!" },
+  { id:"SP2", group:"standalone", name:"Spotify Bosnia — Music Card", color:"Blue + White (Z=2.6)", swatch:"#143563", g:11, mins:14, perPlate:15, paint:"1 swap @ Z=2.60 mm", price:3, priceLabel:"3 KM", wide:true,
+    img:"assets/spotify_bosnia_card_closeup.png", path:"stl/standalone/B02_spotify_card_I_Am_From_Bosnia_print.stl",
+    desc:"Bosnian flag stars, song title & verified scannable Spotify code card. Ø 6.0 mm top loop fits a 25 mm keyring directly." },
+  { id:"V03C", group:"standalone", name:"Bare 1-Color Flexi Octopus", color:"Teal / White PLA", swatch:"#1698b0", g:8, mins:19, perPlate:12, paint:"Black pen: eyes + smile", price:2.5, priceLabel:"2–3 KM", wide:false,
+    img:"assets/parts/V03C.png", path:"stl/standalone/V03C_flexi_octopus_1color_bare_print.stl",
+    desc:"No-hat one-piece 8-arm articulated octopus with direct 25 mm YZ teardrop bail on top. Wiggles straight off the print bed!" },
+  { id:"V02A-1", group:"standalone", name:"MX Clicker — Switch Housing", color:"Navy / Black PLA", swatch:"#143563", g:5, mins:10, perPlate:36, paint:"0 paint • 0 supports", price:3, priceLabel:"Set: 3 KM", wide:true,
+    img:"assets/viral_keyboard_clickers.png", path:"stl/standalone/V02A_mx_clicker_housing_print.stl",
+    desc:"Snap-in 14×14 mm Cherry MX mechanical switch keychain case. Batch 36× on a single plate!" },
+  { id:"V02A-2", group:"standalone", name:"MX Clicker — 'CTRL+Z' Cap", color:"Red / Yellow PLA", swatch:"#d6282e", g:2, mins:6, perPlate:48, paint:"0 paint • MX stem", price:1, priceLabel:"Part", wide:true,
+    img:"assets/viral_keyboard_clickers.png", path:"stl/standalone/V02A_mx_keycap_CTRLZ_print.stl",
+    desc:"Raised 'CTRL+Z' mechanical keycap with standard MX cross-stem. Batch 48× on one single-color plate!" },
+  { id:"V02A-3", group:"standalone", name:"MX Clicker — 'IEC' Keycap", color:"Yellow / White PLA", swatch:"#facc15", g:2, mins:6, perPlate:48, paint:"0 paint • MX stem", price:1, priceLabel:"Part", wide:true,
+    img:"assets/viral_keyboard_clickers.png", path:"stl/standalone/V02A_mx_keycap_IEC_print.stl",
+    desc:"Club-branded raised 'IEC' mechanical keycap for Cherry MX switches." },
+  { id:"V02B", group:"standalone", name:"100% Printed Spring Clicker", color:"Any Single-Color PLA", swatch:"#1698b0", g:7, mins:12, perPlate:30, paint:"0 hardware • 0 paint", price:2.5, priceLabel:"2–3 KM", wide:true,
+    img:"assets/viral_keyboard_clickers.png", path:"stl/standalone/V02B_100pct_printed_spring_clicker_IEC_print.stl",
+    desc:"Compliant 3D-printed spring clicker ('IEC') — zero external switches needed! Print 30× on one plate." },
+  { id:"V04", group:"standalone", name:"Pocket Phone Stand (IEC 2026)", color:"Navy / Black PLA", swatch:"#143563", g:6, mins:11, perPlate:24, paint:"0 paint • Highest margin", price:2, priceLabel:"2 KM", wide:true,
+    img:"assets/viral_phone_stand.png", path:"stl/standalone/V04_iec_pocket_phone_stand_keychain_print.stl",
+    desc:"Case-friendly 15° pocket phone stand keychain. 6 g PLA, 11 min print, 76% net profit! Direct big-ring hole." },
+  { id:"M01", group:"standalone", name:"Planetary Fidget Gear (IEC)", color:"Gold / Navy PLA", swatch:"#e8b43c", g:13, mins:22, perPlate:16, paint:"0 paint • Print-in-Place", price:3, priceLabel:"3 KM", wide:true,
+    img:"assets/creative_fidget_gear.png", path:"stl/standalone/M01_iec_fidget_planetary_gear_print_in_place.stl",
+    desc:"Working 9/6/21 herringbone planetary fidget gearset. Prints flat in one piece with zero supports and spins smoothly right off the bed." },
+];
+
+const PART_MAP = Object.fromEntries(ALL_PARTS.map(p => [p.id, p]));
+let sel = { base: "B07", body: "C04", hat: "H07" };
+let activeModalPart = null;
+let plaPerKg = 31.0; // Verified BiH cheapest spooled eSUN PLA Basic (31 KM/kg -> 0.031 KM/g)
+
+function copyText(text, btn) {
+  navigator.clipboard.writeText(text).then(() => {
+    if (!btn) return;
+    const old = btn.textContent;
+    btn.textContent = "Copied ✓";
+    setTimeout(() => { btn.textContent = old; }, 1300);
+  }).catch(() => prompt("Copy path:", text));
+}
+
+function setPlaPrice(kmPerKg) {
+  plaPerKg = kmPerKg;
+  [26, 31, 35].forEach(v => {
+    const b = document.getElementById("pla-" + v);
+    if (b) b.classList.toggle("accent", v === kmPerKg);
+  });
+  updateBatchCalc();
+  updateBuilder();
+  renderCostTable();
+}
+
+function populateBatchSelect() {
+  const s = document.getElementById("batch-part-select");
+  const groups = [
+    ["Modular Bases (Batch 20–30× per plate)", ALL_PARTS.filter(p => p.group === "base")],
+    ["Character Bodies (Batch 12–25× per plate)", ALL_PARTS.filter(p => p.group === "body")],
+    ["Swappable Hats (Batch 20–25× per plate)", ALL_PARTS.filter(p => p.group === "hat")],
+    ["Standalone Booth STLs", ALL_PARTS.filter(p => p.group === "standalone")],
+  ];
+  groups.forEach(([label, items]) => {
+    const og = document.createElement("optgroup");
+    og.label = label;
+    items.forEach(p => {
+      const opt = document.createElement("option");
+      opt.value = p.id;
+      opt.textContent = `${p.id} — ${p.name} (${p.color}, ${p.g}g, up to ${p.perPlate}×/plate)`;
+      og.appendChild(opt);
+    });
+    s.appendChild(og);
+  });
+  s.value = "B01";
+}
+
+function setBatchQty(q) {
+  document.getElementById("batch-qty").value = q;
+  document.querySelectorAll(".q-btn").forEach(b => b.classList.toggle("active", b.textContent === q + "×"));
+  updateBatchCalc();
+}
+
+function updateBatchCalc() {
+  const id = document.getElementById("batch-part-select").value;
+  const qty = Math.max(1, parseInt(document.getElementById("batch-qty").value || "20", 10));
+  const p = PART_MAP[id];
+  if (!p) return;
+
+  const plates = Math.ceil(qty / p.perPlate);
+  const totalG = qty * p.g;
+  const spoolPct = Math.round((totalG / 1000) * 100);
+  const filCost = totalG * (plaPerKg / 1000.0);
+  const totalHrs = (qty * p.mins) / 60.0;
+  const rev = qty * p.price;
+
+  document.getElementById("b-img").src = p.img;
+  document.getElementById("b-title").textContent = `${qty}× ${p.name} (${p.color} — Single-Color Batch)`;
+  document.getElementById("b-path").textContent = p.path;
+  document.getElementById("b-dl").href = p.path;
+  document.getElementById("b-plates").textContent = `${plates} ${plates === 1 ? 'plate' : 'plates'}`;
+  document.getElementById("b-perplate").textContent = `fits ${p.perPlate}× / plate`;
+  document.getElementById("b-grams").textContent = `${totalG} g`;
+  document.getElementById("b-spool").textContent = `${spoolPct}% of 1 kg roll`;
+  document.getElementById("b-time").textContent = `~${totalHrs.toFixed(1)} h`;
+  document.getElementById("b-cost").textContent = `${filCost.toFixed(2)} KM`;
+  document.getElementById("b-rev").textContent = `${rev.toFixed(2)} KM`;
+}
+
+function copyBatchPath(btn) {
+  const id = document.getElementById("batch-part-select").value;
+  if (PART_MAP[id]) copyText(PART_MAP[id].path, btn);
+}
+
+function makeCard(p) {
+  const isLego = (p.group !== "standalone");
+  const pillClass = p.paint.includes("swap") ? "p-swap" : (p.paint.includes("pen") ? "p-ink" : "p-one");
+  const card = document.createElement("article");
+  card.className = "stl-card";
+  card.id = "card-" + p.id;
+  card.onclick = () => openModal(p.id);
+  card.innerHTML = `
+    <div class="stl-thumb ${p.wide ? 'wide' : ''}">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      <span class="code-badge">${p.id}</span>
+      <span class="price-badge">${p.priceLabel}</span>
+      <span class="plate-badge">Up to ${p.perPlate}×/plate</span>
+      <span class="zoom-hint">Click to preview</span>
+    </div>
+    <div class="stl-body">
+      <div class="stl-title"><span class="dot" style="background:${p.swatch}"></span>${p.name}</div>
+      <div class="stl-meta">${p.color} • ~${p.g} g • ${p.mins} min (1×)</div>
+      <div class="tag-line">
+        <span class="pill ${pillClass}">${p.paint}</span>
+        <span class="pill p-zero">Z=0.00</span>
+      </div>
+      <div class="path-box" title="${p.path}">${p.path}</div>
+      <div class="card-actions" onclick="event.stopPropagation()">
+        <a class="btn-mini dl" href="${p.path}" download>Download</a>
+        <button class="btn-mini" onclick="copyText('${p.path}', this)">Copy Path</button>
+        ${isLego ? `<button class="btn-mini accent" onclick="selectLegoPart('${p.id}')">+ Pick</button>` : `<button class="btn-mini accent" onclick="openModal('${p.id}')">Preview</button>`}
+      </div>
+    </div>
+  `;
+  return card;
+}
+
+function renderAllCards() {
+  const gBase = document.getElementById("grid-bases");
+  const gBody = document.getElementById("grid-bodies");
+  const gHat = document.getElementById("grid-hats");
+  const gStd = document.getElementById("grid-standalone");
+  ALL_PARTS.forEach(p => {
+    const c = makeCard(p);
+    if (p.group === "base") gBase.appendChild(c);
+    else if (p.group === "body") gBody.appendChild(c);
+    else if (p.group === "hat") gHat.appendChild(c);
+    else gStd.appendChild(c);
+  });
+}
+
+function selectLegoPart(id) {
+  const p = PART_MAP[id];
+  if (!p) return;
+  if (p.group === "base") {
+    if (sel.body === "C02") sel.body = "C04";
+    sel.base = id;
+  } else if (p.group === "body") {
+    sel.body = id;
+    if (!p.allowsBase) sel.base = null;
+  } else if (p.group === "hat") {
+    sel.hat = id;
+  }
+  updateBuilder();
+}
+
+function setNoBase() {
+  sel.base = null;
+  updateBuilder();
+}
+
+function updateBuilder() {
+  document.querySelectorAll(".stl-card.selected-lego").forEach(el => el.classList.remove("selected-lego"));
+  const chosen = [];
+  if (sel.base) chosen.push(PART_MAP[sel.base]);
+  chosen.push(PART_MAP[sel.body]);
+  chosen.push(PART_MAP[sel.hat]);
+
+  chosen.forEach(p => {
+    const el = document.getElementById("card-" + p.id);
+    if (el) el.classList.add("selected-lego");
+  });
+
+  document.getElementById("combo-thumbs").innerHTML = chosen.map((p, idx) => `
+    ${idx > 0 ? '<span class="plus-sign">+</span>' : ''}
+    <div class="combo-slot" style="cursor:pointer" onclick="openModal('${p.id}')">
+      <img src="${p.img}" alt="${p.name}">
+      <small>${p.id} (${p.priceLabel})</small>
+    </div>
+  `).join("");
+
+  const totalG = chosen.reduce((s, p) => s + p.g, 0);
+  const priceNum = chosen.reduce((s, p) => s + p.price, 0);
+  const costNum = totalG * (plaPerKg / 1000.0) + 0.30 + 0.05;
+  const profitNum = priceNum - costNum;
+
+  document.getElementById("combo-title").textContent = chosen.map(p => `${p.name} (${p.priceLabel})`).join("  +  ");
+  document.getElementById("combo-files").innerHTML = chosen.map(p => `• ${p.path}`).join("<br>");
+  document.getElementById("combo-g").textContent = totalG + " g";
+  document.getElementById("combo-cost").textContent = costNum.toFixed(2) + " KM";
+  document.getElementById("combo-price").textContent = priceNum.toFixed(2) + " KM";
+  document.getElementById("combo-profit").textContent = "+" + profitNum.toFixed(2) + " KM";
+}
+
+function copyComboPaths(btn) {
+  const chosen = [sel.base ? PART_MAP[sel.base] : null, PART_MAP[sel.body], PART_MAP[sel.hat]].filter(Boolean);
+  copyText(chosen.map(p => p.path).join("\n"), btn);
+}
+
+function renderCostTable() {
+  const gRate = plaPerKg / 1000.0;
+  const rows = [
+    { name:"<strong>LEGO Octopus + Hat</strong> (2 KM + 1 KM)", tech:"Batch 12× Octo + Batch 25× Hats (0 swaps)", paint:"Black acrylic pen (eyes+smile)", g:15, glue:0.05, sell:3.0 },
+    { name:"<strong>LEGO 3-Part Custom Buddy</strong> (1 KM × 3)", tech:"Batch 20× Bases + 20× Bodies + 25× Hats", paint:"Black acrylic pen (eyes+smile)", g:24, glue:0.05, sell:3.0 },
+    { name:"<strong>LEGO 2-Part Buddy</strong> (No Base, 1 KM × 2)", tech:"Batch 20× Bodies + 25× Hats", paint:"Black acrylic pen (eyes+smile)", g:15, glue:0.05, sell:2.0 },
+    { name:"<strong>S02 Classic Mini Merlin</strong>", tech:"Batch 20× White PLA", paint:"Black acrylic pen (30 sec)", g:9, glue:0.0, sell:2.5 },
+    { name:"<strong>Spotify 'I Am From Bosnia'</strong> (Slim / Card)", tech:"Batch 15–24× with 1 Z=2.60 mm swap", paint:"0 paint", g:9, glue:0.0, sell:3.0 },
+    { name:"<strong>Pocket Phone Stand ('IEC 2026')</strong>", tech:"Batch 24× Single-Color PLA", paint:"0 paint", g:6, glue:0.0, sell:2.0 },
+    { name:"<strong>Keyboard Clicker / Planetary Fidget</strong>", tech:"Batch 16–36× Single-Color PLA", paint:"0 paint", g:10, glue:0.0, sell:2.5 },
+  ];
+  document.getElementById("cost-table-body").innerHTML = rows.map(r => {
+    const cost = r.g * gRate + 0.30 + r.glue;
+    const profit = r.sell - cost;
+    const pct = Math.round((profit / r.sell) * 100);
+    return `<tr>
+      <td>${r.name}</td><td>${r.tech}</td><td>${r.paint}</td>
+      <td class="num">~${r.g} g</td>
+      <td class="num">${cost.toFixed(2)} KM</td>
+      <td class="num">${r.sell.toFixed(2)} KM</td>
+      <td class="num" style="color:var(--green)">+${profit.toFixed(2)} KM (${pct}%)</td>
+    </tr>`;
+  }).join("");
+}
+
+function openModal(id) {
+  const p = PART_MAP[id];
+  if (!p) return;
+  activeModalPart = p;
+  document.getElementById("m-img").src = p.img;
+  document.getElementById("m-code").textContent = p.id + " • " + (p.group === "base" ? "LEGO Base" : p.group === "body" ? "LEGO Body" : p.group === "hat" ? "LEGO Hat" : "Standalone STL");
+  document.getElementById("m-title").textContent = p.name;
+  document.getElementById("m-desc").textContent = p.desc;
+  document.getElementById("m-color").textContent = p.color;
+  document.getElementById("m-weight").textContent = `~${p.g} g • ${p.mins} min (1×)`;
+  document.getElementById("m-batch").textContent = `Up to ${p.perPlate}× per plate`;
+  document.getElementById("m-paint").textContent = `${p.paint} • ${p.priceLabel}`;
+  document.getElementById("m-path").textContent = p.path;
+  document.getElementById("m-dl-link").href = p.path;
+  document.getElementById("m-select-btn").style.display = (p.group === "standalone") ? "none" : "inline-block";
+  document.getElementById("previewModal").classList.add("open");
+}
+
+function closeModal() { document.getElementById("previewModal").classList.remove("open"); }
+function copyModalPath() { if (activeModalPart) copyText(activeModalPart.path, document.getElementById("m-copy-btn")); }
+
+function selectFromModal() {
+  if (!activeModalPart) return;
+  selectLegoPart(activeModalPart.id);
+  closeModal();
+  document.getElementById("combo-builder").scrollIntoView({ behavior: "smooth" });
+}
+
+function planBatchFromModal() {
+  if (!activeModalPart) return;
+  document.getElementById("batch-part-select").value = activeModalPart.id;
+  updateBatchCalc();
+  closeModal();
+  document.getElementById("batch-planner").scrollIntoView({ behavior: "smooth" });
+}
+
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+populateBatchSelect();
+renderAllCards();
+updateBatchCalc();
+updateBuilder();
+renderCostTable();
+</script>
+</body>
+</html>
