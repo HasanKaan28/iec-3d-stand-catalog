@@ -800,7 +800,7 @@ const ALL_PARTS = [
     desc:"Cozy plush hood with thick solid splayed bunny ears & recessed inner-ear ovals. Best-selling gift topper on Axolotl, Cat & Ghost!" },
 
   // === 04 STANDALONE PRINTABLE BOOTH STLS (5) ===
-  { id:"S02", group:"standalone", name:"Official IEC Merlin — 62 mm Event Kit (5-Part)", color:"Navy + White + Peach + Cyan PLA", swatch:"#1b2e63", g:21, mins:38, perPlate:5, paint:"No-AMS 5-Part Multi-Color (0% supports)", price:5, priceLabel:"Event Ltd.", wide:false,
+  { id:"S02", group:"standalone", name:"Official IEC Merlin — 62 mm Desk Figurine (5-Part)", color:"Navy + White + Peach + Cyan PLA", swatch:"#1b2e63", g:21, mins:38, perPlate:5, paint:"No-AMS 5-Part Desk Ornament (No Ring)", price:5, priceLabel:"Event Ltd.", wide:false,
     img:"assets/parts/S02.png", modalImg:"assets/s02_official_merlin_multicolor_showcase.png",
     path:"stl/standalone/S02_official_merlin_kit/S02_A..E (5 STLs)",
     kitPaths:[
@@ -810,7 +810,7 @@ const ALL_PARTS = [
       "stl/standalone/S02_official_merlin_kit/S02_D_merlin_hat_navy.stl",
       "stl/standalone/S02_official_merlin_kit/S02_E_merlin_staff_cyan.stl"
     ],
-    desc:"Limited-edition 62 mm (~1.28× collector scale) Official IUS Engineering Club Mascot Merlin! 5 zero-support snap-fit color parts printed separately with ZERO AMS: Navy Bell Robe (A), Peach Chibi Head with ears/nose/recessed eyes (B), flat-printed silky Snow White Cloud Beard (C), Starry S-Curled Navy Wizard Hat with 25 mm keyring loop (D), and flat-printed sturdy 3.1 mm Cyan Keyhole Magic Staff (E). 5× full event figures use only ~105 g PLA total!" },
+    desc:"Limited-edition 62 mm (~1.28× collector scale) keyring-free Official IUS Engineering Club Mascot Merlin desk ornament! 5 zero-support snap-fit color parts printed separately with ZERO AMS: Navy Bell Robe (A), Peach Chibi Head with ears/nose/recessed eyes (B), flat-printed silky Snow White Cloud Beard (C), clean ring-free Starry S-Curled Navy Wizard Hat (D), and flat-printed sturdy 3.1 mm Cyan Keyhole Magic Staff (E). 5× full event figures use only ~105 g PLA total!" },
   { id:"SP1", group:"standalone", name:"Spotify Bosnia — Slim Bar", color:"Black + White (Z=2.6)", swatch:"#11141a", g:7, mins:10, perPlate:24, paint:"1 swap @ Z=2.60 mm", price:3, priceLabel:"3 KM", wide:true,
     img:"assets/spotify_bosnia_pair.png", path:"stl/standalone/B01_spotify_slim_bar_I_Am_From_Bosnia_print.stl",
     desc:"Real scannable 23-bar Spotify code for Dubioza kolektiv — 'I Am From Bosnia'. Ø 5.6 mm hole fits a 25 mm keyring directly!" },
@@ -825,7 +825,7 @@ const ALL_PARTS = [
     desc:"Working 9/6/21 herringbone planetary fidget gearset. Prints flat in one piece with zero supports and spins smoothly right off the bed." },
 ];
 
-const IMG_VER = "?v=merlin6";
+const IMG_VER = "?v=desk7";
 ALL_PARTS.forEach(p => { p.img = p.img + IMG_VER; if (p.modalImg) p.modalImg = p.modalImg + IMG_VER; });
 const PART_MAP = Object.fromEntries(ALL_PARTS.map(p => [p.id, p]));
 let sel = { base: "B05", body: "C07", hat: "H10" };

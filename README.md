@@ -15,7 +15,7 @@ We **never** print multi-part combos together at once:
 - `stl/lego/02_bodies/` — **13 Character Bodies & Figures** (`C01–C07, C10–C13, C15–C16`: Pop-Out Merlin, 8-Arm Flexi Octopus, Mini Engineer Robot, Chibi Capybara, Plump Frog, Friendly Ghost, Classic LEGO Minifig Head, Programmer Rubber Duck, Chibi Cat, Mini Axolotl, Chibi Panda/Bear, Classic Astronaut Body, LEGO Skeleton Skull)
 - `stl/lego/03_hats/` — **16 Swappable Hats & Helmets** (`H01–H10, H12–H14, H16–H17, H19`: Hard Hat, Santa Hat, Wizard Hat, Graduation Cap, Royal Crown, Cat-Ear Beanie, Mandarin Orange, Mushroom Cap, Viking Helmet, F1 Racing Helmet, Classic LEGO Space Helmet, Dark Lord Helmet, Pirate Bicorne Hat, Chef Toque, Cowboy Hat, Bunny Ears Hood)
 - `stl/standalone/` — **5 Standalone Booth Favorites**:
-  - `S02_official_merlin_kit/` — **Official IEC Mascot Merlin — 62 mm Limited Event Edition (5-Piece No-AMS Multi-Color Kit)**: `S02_A` Navy Bell Robe, `S02_B` Peach Chibi Head, `S02_C` Flat-Printed Snow White Cloud Beard, `S02_D` Starry S-Curled Navy Wizard Hat, `S02_E` Flat-Printed Cyan Keyhole Magic Staff (0% supports, snap-fit!)
+  - `S02_official_merlin_kit/` — **Official IEC Mascot Merlin — 62 mm Limited Event Desk Figurine (5-Piece No-AMS Multi-Color Kit, No Keyring Loop)**: `S02_A` Navy Bell Robe, `S02_B` Peach Chibi Head, `S02_C` Flat-Printed Snow White Cloud Beard, `S02_D` Ring-Free Starry S-Curled Navy Wizard Hat, `S02_E` Flat-Printed Cyan Keyhole Magic Staff (0% supports, snap-fit!)
   - Real Scannable Spotify *"I Am From Bosnia"* Slim Bar (`B01`) & Card (`B02`), Bare Flexi Octopus (`V03C`), Print-in-Place Planetary Fidget Gear (`M01`)
 
 ## Print Settings & Smooth Layer-Line Optimization (Verified Across All 36 LEGO Parts)
