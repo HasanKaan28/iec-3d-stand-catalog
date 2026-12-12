@@ -800,9 +800,17 @@ const ALL_PARTS = [
     desc:"Cozy plush hood with thick solid splayed bunny ears & recessed inner-ear ovals. Best-selling gift topper on Axolotl, Cat & Ghost!" },
 
   // === 04 STANDALONE PRINTABLE BOOTH STLS (5) ===
-  { id:"S02", group:"standalone", name:"Master Sculpt Mini Merlin (IEC)", color:"White / Matte PLA", swatch:"#f2f4f8", g:11, mins:24, perPlate:18, paint:"0 paint (or wipe-clean eyes)", price:3, priceLabel:"3 KM", wide:false,
-    img:"assets/parts/S02.png", path:"stl/standalone/S02_merlin_1color_totem_print.stl",
-    desc:"Hand-sculpted miniature-grade Merlin: draped robe folds, back cloak, 11-strand flowing beard & mustache, bushy brows, crumpled creased wizard hat, clasped hands holding a mini IEC gear, and integrated Gothic-arch 25 mm keyring loop (1 watertight shell, 0% supports!)." },
+  { id:"S02", group:"standalone", name:"Official IEC Merlin — 62 mm Event Kit (5-Part)", color:"Navy + White + Peach + Cyan PLA", swatch:"#1b2e63", g:21, mins:38, perPlate:5, paint:"No-AMS 5-Part Multi-Color (0% supports)", price:5, priceLabel:"Event Ltd.", wide:false,
+    img:"assets/parts/S02.png", modalImg:"assets/s02_official_merlin_multicolor_showcase.png",
+    path:"stl/standalone/S02_official_merlin_kit/S02_A..E (5 STLs)",
+    kitPaths:[
+      "stl/standalone/S02_official_merlin_kit/S02_A_merlin_robe_navy.stl",
+      "stl/standalone/S02_official_merlin_kit/S02_B_merlin_head_peach.stl",
+      "stl/standalone/S02_official_merlin_kit/S02_C_merlin_beard_white.stl",
+      "stl/standalone/S02_official_merlin_kit/S02_D_merlin_hat_navy.stl",
+      "stl/standalone/S02_official_merlin_kit/S02_E_merlin_staff_cyan.stl"
+    ],
+    desc:"Limited-edition 62 mm (~1.28× collector scale) Official IUS Engineering Club Mascot Merlin! 5 zero-support snap-fit color parts printed separately with ZERO AMS: Navy Bell Robe (A), Peach Chibi Head with ears/nose/recessed eyes (B), flat-printed silky Snow White Cloud Beard (C), Starry S-Curled Navy Wizard Hat with 25 mm keyring loop (D), and flat-printed sturdy 3.1 mm Cyan Keyhole Magic Staff (E). 5× full event figures use only ~105 g PLA total!" },
   { id:"SP1", group:"standalone", name:"Spotify Bosnia — Slim Bar", color:"Black + White (Z=2.6)", swatch:"#11141a", g:7, mins:10, perPlate:24, paint:"1 swap @ Z=2.60 mm", price:3, priceLabel:"3 KM", wide:true,
     img:"assets/spotify_bosnia_pair.png", path:"stl/standalone/B01_spotify_slim_bar_I_Am_From_Bosnia_print.stl",
     desc:"Real scannable 23-bar Spotify code for Dubioza kolektiv — 'I Am From Bosnia'. Ø 5.6 mm hole fits a 25 mm keyring directly!" },
@@ -817,8 +825,8 @@ const ALL_PARTS = [
     desc:"Working 9/6/21 herringbone planetary fidget gearset. Prints flat in one piece with zero supports and spins smoothly right off the bed." },
 ];
 
-const IMG_VER = "?v=sculpt5";
-ALL_PARTS.forEach(p => { p.img = p.img + IMG_VER; });
+const IMG_VER = "?v=merlin6";
+ALL_PARTS.forEach(p => { p.img = p.img + IMG_VER; if (p.modalImg) p.modalImg = p.modalImg + IMG_VER; });
 const PART_MAP = Object.fromEntries(ALL_PARTS.map(p => [p.id, p]));
 let sel = { base: "B05", body: "C07", hat: "H10" };
 let activeModalPart = null;
@@ -861,9 +869,25 @@ async function forceDownloadStl(relPath, btn) {
   }
 }
 
+async function downloadPartStl(id, btn) {
+  const p = PART_MAP[id];
+  if (!p) return;
+  if (p.kitPaths && p.kitPaths.length) {
+    const old = btn ? btn.textContent : null;
+    if (btn) btn.textContent = `Downloading ${p.kitPaths.length} STLs...`;
+    for (let i = 0; i < p.kitPaths.length; i++) {
+      await forceDownloadStl(p.kitPaths[i], null);
+      await new Promise(r => setTimeout(r, 320));
+    }
+    if (btn) { btn.textContent = `Downloaded ${p.kitPaths.length} STLs ✓`; setTimeout(() => { btn.textContent = old; }, 1800); }
+  } else {
+    await forceDownloadStl(p.path, btn);
+  }
+}
+
 function downloadBatchStl(btn) {
   const id = document.getElementById("batch-part-select").value;
-  if (PART_MAP[id]) forceDownloadStl(PART_MAP[id].path, btn);
+  downloadPartStl(id, btn);
 }
 
 async function downloadComboStls(btn) {
@@ -879,7 +903,7 @@ async function downloadComboStls(btn) {
 }
 
 function downloadModalStl(btn) {
-  if (activeModalPart) forceDownloadStl(activeModalPart.path, btn);
+  if (activeModalPart) downloadPartStl(activeModalPart.id, btn);
 }
 
 function setPlaPrice(kmPerKg) {
@@ -975,8 +999,8 @@ function makeCard(p) {
       </div>
       <div class="path-box" title="${p.path}">${p.path}</div>
       <div class="card-actions" onclick="event.stopPropagation()">
-        <button class="btn-mini dl" onclick="forceDownloadStl('${p.path}', this)">⬇ Download STL</button>
-        <button class="btn-mini" onclick="copyText('${p.path}', this)">Copy</button>
+        <button class="btn-mini dl" onclick="downloadPartStl('${p.id}', this)">${p.kitPaths ? `⬇ Download ${p.kitPaths.length} STLs` : '⬇ Download STL'}</button>
+        <button class="btn-mini" onclick="copyText('${p.kitPaths ? p.kitPaths.join(' | ') : p.path}', this)">Copy</button>
         ${isLego ? `<button class="btn-mini accent" onclick="selectLegoPart('${p.id}')">+ Pick</button>` : `<button class="btn-mini accent" onclick="openModal('${p.id}')">Preview</button>`}
       </div>
     </div>
@@ -1089,7 +1113,7 @@ function openModal(id) {
   const p = PART_MAP[id];
   if (!p) return;
   activeModalPart = p;
-  document.getElementById("m-img").src = p.img;
+  document.getElementById("m-img").src = p.modalImg || p.img;
   document.getElementById("m-code").textContent = p.id + " • " + (p.group === "base" ? "LEGO Base" : p.group === "body" ? "LEGO Body" : p.group === "hat" ? "LEGO Hat" : "Standalone STL");
   document.getElementById("m-title").textContent = p.name;
   document.getElementById("m-desc").textContent = p.desc;
@@ -1097,13 +1121,13 @@ function openModal(id) {
   document.getElementById("m-weight").textContent = `~${p.g} g • ${p.mins} min (1×)`;
   document.getElementById("m-batch").textContent = `Up to ${p.perPlate}× per plate`;
   document.getElementById("m-paint").textContent = `${p.paint} • ${p.priceLabel}`;
-  document.getElementById("m-path").textContent = p.path;
+  document.getElementById("m-path").textContent = p.kitPaths ? p.kitPaths.join("\n") : p.path;
   document.getElementById("m-select-btn").style.display = (p.group === "standalone") ? "none" : "inline-block";
   document.getElementById("previewModal").classList.add("open");
 }
 
 function closeModal() { document.getElementById("previewModal").classList.remove("open"); }
-function copyModalPath() { if (activeModalPart) copyText(activeModalPart.path, document.getElementById("m-copy-btn")); }
+function copyModalPath() { if (activeModalPart) copyText(activeModalPart.kitPaths ? activeModalPart.kitPaths.join("\n") : activeModalPart.path, document.getElementById("m-copy-btn")); }
 
 function selectFromModal() {
   if (!activeModalPart) return;
