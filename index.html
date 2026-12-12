@@ -414,7 +414,7 @@
       </div>
     </div>
     <div class="hero-visual">
-      <img src="assets/lego_wave2_6viral_combos.png" alt="IUS Engineering Club Raw Single-Color 3D Printed Modular Keychains">
+      <img src="assets/lego_wave2_6viral_combos.png?v=recessed2" alt="IUS Engineering Club Raw Single-Color 3D Printed Modular Keychains">
       <div class="hero-caption">
         <span>100% honest unpainted single-color renders • Direct 25 mm single keyring (no jump ring)</span>
         <span>All 22 LEGO STLs FDM-audited</span>
@@ -741,9 +741,9 @@ const ALL_PARTS = [
     desc:"Riveted brow band and proud 54° upward-swept support-free Viking horns. Huge hit on Merlin, Robot & Capybara." },
 
   // === 04 STANDALONE PRINTABLE BOOTH STLS (5) ===
-  { id:"S02", group:"standalone", name:"Classic 1-Color Mini Merlin", color:"White PLA", swatch:"#f2f4f8", g:9, mins:19, perPlate:20, paint:"Black acrylic pen", price:2.5, priceLabel:"2–3 KM", wide:false,
+  { id:"S02", group:"standalone", name:"Classic 1-Color Mini Merlin", color:"White PLA", swatch:"#f2f4f8", g:9, mins:19, perPlate:20, paint:"Recessed eyes+smile (wipe-clean)", price:2.5, priceLabel:"2–3 KM", wide:false,
     img:"assets/parts/S02.png", path:"stl/standalone/S02_merlin_1color_totem_print.stl",
-    desc:"Preserved classic one-piece Mini Merlin keychain. Batch-print 20× in White PLA, dot eyes/smile/stars with a black acrylic marker." },
+    desc:"Upgraded one-piece Mini Merlin keychain with recessed wipe-clean eyes & smile, 45° support-free wizard hat, and direct 25 mm single keyring bail." },
   { id:"SP1", group:"standalone", name:"Spotify Bosnia — Slim Bar", color:"Black + White (Z=2.6)", swatch:"#11141a", g:7, mins:10, perPlate:24, paint:"1 swap @ Z=2.60 mm", price:3, priceLabel:"3 KM", wide:true,
     img:"assets/spotify_bosnia_pair.png", path:"stl/standalone/B01_spotify_slim_bar_I_Am_From_Bosnia_print.stl",
     desc:"Real scannable 23-bar Spotify code for Dubioza kolektiv — 'I Am From Bosnia'. Ø 5.6 mm hole fits a 25 mm keyring directly!" },
@@ -758,6 +758,8 @@ const ALL_PARTS = [
     desc:"Working 9/6/21 herringbone planetary fidget gearset. Prints flat in one piece with zero supports and spins smoothly right off the bed." },
 ];
 
+const IMG_VER = "?v=recessed2";
+ALL_PARTS.forEach(p => { p.img = p.img + IMG_VER; });
 const PART_MAP = Object.fromEntries(ALL_PARTS.map(p => [p.id, p]));
 let sel = { base: "B07", body: "C04", hat: "H07" };
 let activeModalPart = null;
